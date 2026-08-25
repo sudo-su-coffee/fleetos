@@ -1,0 +1,890 @@
+export interface Permission {
+  id: number;
+  permission_name: string;
+  code_name: string;
+  accessible: boolean;
+  permissions?: Permission[];
+}
+
+export interface Module {
+  id: number;
+  module_name: string;
+  module_code: string;
+  accessible: boolean;
+  permissions: Permission[];
+}
+
+export const SUPERSET_MODULES: Module[] = [
+  {
+    id: 1,
+    module_name: 'Home',
+    module_code: 'home',
+    accessible: true,
+    permissions: [
+      {
+        id: 1,
+        permission_name: 'Asset Summary',
+        code_name: 'home_asset_summary',
+        accessible: true,
+      },
+      {
+        id: 2,
+        permission_name: 'Partnership',
+        code_name: 'home_partnership',
+        accessible: true,
+      },
+      {
+        id: 3,
+        permission_name: 'Fleet Reservation',
+        code_name: 'home_fleet_reservation',
+        accessible: true,
+      },
+      {
+        id: 4,
+        permission_name: 'Request',
+        code_name: 'home_request',
+        accessible: true,
+      },
+      {
+        id: 5,
+        permission_name: 'Fleet Urgent Actions',
+        code_name: 'home_fleet_urgent',
+        accessible: true,
+      },
+      {
+        id: 6,
+        permission_name: 'Revenue Details',
+        code_name: 'home_revenue_details',
+        accessible: true,
+      },
+    ],
+  },
+  {
+    id: 50,
+    module_name: 'Control Room',
+    module_code: 'control_room',
+    accessible: true,
+    permissions: [
+      {
+        id: 501,
+        permission_name: 'Fleetos',
+        code_name: 'control_room_fleetos',
+        accessible: true,
+      },
+      {
+        id: 502,
+        permission_name: 'My Fleet',
+        code_name: 'control_room_myfleet',
+        accessible: true,
+      },
+      {
+        id: 503,
+        permission_name: 'Audit App',
+        code_name: 'control_room_auditapp',
+        accessible: true,
+      },
+    ],
+  },
+  {
+    id: 2,
+    module_name: 'Fleet Requests',
+    module_code: 'fleet_requests',
+    accessible: true,
+    permissions: [
+      {
+        id: 70,
+        permission_name: 'View Fleet Request Detail',
+        code_name: 'fleet_requests_detail_view',
+        accessible: true,
+      },
+      {
+        id: 71,
+        permission_name: 'Edit Fleet Request',
+        code_name: 'fleet_requests_edit',
+        accessible: true,
+      },
+      {
+        id: 72,
+        permission_name: 'Add Fleet Request',
+        code_name: 'fleet_requests_add',
+        accessible: true,
+      },
+    ],
+  },
+  {
+    id: 4,
+    module_name: 'Fleet Analysis',
+    module_code: 'fleet_analysis',
+    accessible: true,
+    permissions: [
+      {
+        id: 32,
+        permission_name: 'Vehicle Utilization',
+        code_name: 'fleet_analysis_vehicle_utilization',
+        accessible: true,
+      },
+      {
+        id: 35,
+        permission_name: 'Fleet Summary',
+        code_name: 'fleet_analysis_fleet_summary',
+        accessible: true,
+      },
+      {
+        id: 34,
+        permission_name: 'Savings Overview',
+        code_name: 'fleet_analysis_savings_overview',
+        accessible: true,
+      },
+      {
+        id: 33,
+        permission_name: 'Percentage vs Distance graph',
+        code_name: 'fleet_analysis_percentage_vs_distance',
+        accessible: true,
+      },
+    ],
+  },
+  {
+    id: 5,
+    module_name: 'Alerts',
+    module_code: 'alerts',
+    accessible: true,
+    permissions: [
+      {
+        id: 200,
+        permission_name: 'Alert Notifications',
+        code_name: 'alert_alert_notifications',
+        accessible: true,
+      },
+      {
+        id: 201,
+        permission_name: 'Vehicle Alerts',
+        code_name: 'alerts_vehicle_alerts',
+        accessible: true,
+      },
+      {
+        id: 202,
+        permission_name: 'Custom Alerts',
+        code_name: 'alerts_custom_alerts',
+        accessible: true,
+      },
+      {
+        id: 203,
+        permission_name: 'Alert Config',
+        code_name: 'alerts_alert_config',
+        accessible: true,
+      },
+      {
+        id: 203,
+        permission_name: 'Paused Alerts',
+        code_name: 'paused_alerts',
+        accessible: true,
+      },
+    ],
+  },
+  {
+    id: 6,
+    module_name: 'Service',
+    module_code: 'service',
+    accessible: true,
+    permissions: [
+      {
+        id: 40,
+        permission_name: 'Change resolution time',
+        code_name: 'service_requests_change_resolution_time',
+        accessible: true,
+      },
+      {
+        id: 41,
+        permission_name: 'Change service vendor',
+        code_name: 'service_requests_change_service_vendor',
+        accessible: true,
+      },
+      {
+        id: 43,
+        permission_name: 'Change vehicle status',
+        code_name: 'service_requests_change_vehicle_status',
+        accessible: true,
+      },
+      {
+        id: 39,
+        permission_name: 'Create new request',
+        code_name: 'service_requests_create_new_request',
+        accessible: true,
+      },
+    ],
+  },
+  {
+    id: 7,
+    module_name: 'Ecosystem',
+    module_code: 'ecosystem',
+    accessible: true,
+    permissions: [],
+  },
+  {
+    id: 8,
+    module_name: 'Insurance',
+    module_code: 'insurance',
+    accessible: true,
+    permissions: [
+      {
+        id: 53,
+        permission_name: 'Renewal Tab',
+        code_name: 'insurance_renewal_tab',
+        accessible: true,
+      },
+      {
+        id: 57,
+        permission_name: 'Export Insurance Claims',
+        code_name: 'insurance_export_insurance_claims',
+        accessible: true,
+      },
+      {
+        id: 56,
+        permission_name: 'Insurance Claim',
+        code_name: 'insurance_insurance_claim',
+        accessible: true,
+      },
+      {
+        id: 55,
+        permission_name: 'Raise Claim',
+        code_name: 'insurance_raise_claim',
+        accessible: true,
+      },
+      {
+        id: 54,
+        permission_name: 'Export Renewals',
+        code_name: 'insurance_export_renewals',
+        accessible: true,
+      },
+    ],
+  },
+  {
+    id: 9,
+    module_name: 'Finance',
+    module_code: 'finance',
+    accessible: true,
+    permissions: [],
+  },
+  {
+    id: 10,
+    module_name: 'Support',
+    module_code: 'support',
+    accessible: true,
+    permissions: [],
+  },
+  {
+    id: 11,
+    module_name: 'Profile',
+    module_code: 'profile',
+    accessible: true,
+    permissions: [],
+  },
+  {
+    id: 12,
+    module_name: 'Fleet Partners',
+    module_code: 'fleet_partners',
+    accessible: true,
+    permissions: [],
+  },
+  {
+    id: 122,
+    module_name: 'Usage Reports',
+    module_code: 'usage_reports_report',
+    accessible: true,
+    permissions: [],
+  },
+  {
+    id: 13,
+    module_name: 'Add Fleet',
+    module_code: 'add_fleet',
+    accessible: true,
+    permissions: [
+      {
+        id: 7,
+        permission_name: 'Edit Model (Data Table)',
+        code_name: 'add_fleet_edit_model',
+        accessible: true,
+      },
+      {
+        id: 8,
+        permission_name: 'View Model',
+        code_name: 'add_fleet_view_model',
+        accessible: true,
+      },
+      {
+        id: 9,
+        permission_name: 'Add Model',
+        code_name: 'add_fleet_add_model',
+        accessible: true,
+      },
+      {
+        id: 10,
+        permission_name: 'Add Fleet',
+        code_name: 'add_fleet_add_fleet',
+        accessible: true,
+      },
+    ],
+  },
+  {
+    id: 14,
+    module_name: 'Complete Profile',
+    module_code: 'complete_profile',
+    accessible: true,
+    permissions: [],
+  },
+  {
+    id: 15,
+    module_name: 'Service Requests',
+    module_code: 'service_requests',
+    accessible: true,
+    permissions: [],
+  },
+  {
+    id: 16,
+    module_name: 'Driver Info',
+    module_code: 'driver_info',
+    accessible: true,
+    permissions: [
+      {
+        id: 36,
+        permission_name: 'Link Vehicle',
+        code_name: 'driver_info_link_vehicle',
+        accessible: true,
+      },
+      {
+        id: 37,
+        permission_name: 'Approve/Reject',
+        code_name: 'driver_info_approve_reject',
+        accessible: true,
+      },
+    ],
+  },
+  {
+    id: 17,
+    module_name: 'Report',
+    module_code: 'report',
+    accessible: true,
+    permissions: [
+      // {
+      //   id: 40,
+      //   permission_name: 'Report',
+      //   code_name: 'report_view',
+      //   accessible: true,
+      // },
+      {
+        id: 41,
+        permission_name: 'Challan Details',
+        code_name: 'report_challan_details',
+        accessible: true,
+      },
+      {
+        id: 42,
+        permission_name: 'Fetch Bulk Challan',
+        code_name: 'report_fetch_bulk_challan',
+        accessible: true,
+      },
+      {
+        id: 38,
+        permission_name: 'Download Reports',
+        code_name: 'report_download_reports',
+        accessible: true,
+      },
+      {
+        id: 39,
+        permission_name: 'Usage Reports',
+        code_name: 'usage_reports_report',
+        accessible: true,
+      },
+    ],
+  },
+  {
+    id: 3,
+    module_name: 'Fleet',
+    module_code: 'fleet',
+    accessible: true,
+    permissions: [],
+  },
+  {
+    id: 18,
+    module_name: 'Fleet Map',
+    module_code: 'fleet_map',
+    accessible: true,
+    permissions: [
+      {
+        id: 58,
+        permission_name: 'View List',
+        code_name: 'fleet_map_view_list',
+        accessible: true,
+      },
+      {
+        id: 59,
+        permission_name: 'View Map',
+        code_name: 'fleet_map_view_map',
+        accessible: true,
+      },
+      {
+        id: 60,
+        permission_name: 'Apply Filter',
+        code_name: 'fleet_map_apply_filter',
+        accessible: true,
+      },
+    ],
+  },
+  {
+    id: 19,
+    module_name: 'Vehicles',
+    module_code: 'vehicles',
+    accessible: true,
+    permissions: [
+      {
+        id: 11,
+        permission_name: 'Vehicle Internal screen',
+        code_name: 'vehicle_internal',
+        accessible: true,
+      },
+      {
+        id: 12,
+        permission_name: 'View Map',
+        code_name: 'vehicles_view_map',
+        accessible: true,
+      },
+      {
+        id: 13,
+        permission_name: 'View List',
+        code_name: 'vehicles_view_list',
+        accessible: true,
+      },
+      {
+        id: 26,
+        permission_name: 'Service History',
+        code_name: 'vehicle_internal_service_history',
+        accessible: true,
+      },
+      {
+        id: 23,
+        permission_name: 'Battery Overview',
+        code_name: 'vehicle_internal_battery_overview',
+        accessible: true,
+      },
+      {
+        id: 22,
+        permission_name: 'Alerts',
+        code_name: 'vehicle_internal_alerts',
+        accessible: true,
+      },
+      {
+        id: 21,
+        permission_name: 'Analytics',
+        code_name: 'vehicle_internal_analytics',
+        accessible: true,
+      },
+      {
+        id: 20,
+        permission_name: 'Vehicle Utilization',
+        code_name: 'vehicle_internal_vehicle_utilization',
+        accessible: true,
+      },
+      {
+        id: 19,
+        permission_name: 'Temperature',
+        code_name: 'vehicle_internal_temperature',
+        accessible: true,
+      },
+      {
+        id: 18,
+        permission_name: 'Vehicle Summary',
+        code_name: 'vehicle_internal_vehicle_summary',
+        accessible: true,
+      },
+      {
+        id: 17,
+        permission_name: 'Location',
+        code_name: 'vehicle_internal_location',
+        accessible: true,
+      },
+      {
+        id: 16,
+        permission_name: 'Vehicle Status',
+        code_name: 'vehicle_internal_vehicle_status',
+        accessible: true,
+      },
+      {
+        id: 27,
+        permission_name: 'Warranty',
+        code_name: 'vehicle_internal_warranty',
+        accessible: true,
+      },
+      {
+        id: 15,
+        permission_name: 'Vehicle Overview',
+        code_name: 'vehicle_internal_vehicle_overview',
+        accessible: true,
+      },
+      {
+        id: 25,
+        permission_name: 'Documents',
+        code_name: 'vehicle_internal_documents',
+        accessible: true,
+      },
+      {
+        id: 24,
+        permission_name: 'Trips',
+        code_name: 'vehicle_internal_trips',
+        accessible: true,
+      },
+      {
+        id: 100,
+        permission_name: 'Battery Analytics',
+        code_name: 'vehicle_internal_battery_analytics',
+        accessible: true,
+      },
+      {
+        id: 105,
+        permission_name: 'Device Logs',
+        code_name: 'device_logs',
+        accessible: true,
+      },
+      {
+        id: 106,
+        permission_name: 'Faults',
+        code_name: 'vehicle_internal_faults',
+        accessible: true,
+      },
+    ],
+  },
+  {
+    id: 20,
+    module_name: 'Charging points',
+    module_code: 'charging_points',
+    accessible: true,
+    permissions: [
+      {
+        id: 45,
+        permission_name: 'Book a Slot',
+        code_name: 'charging_points_book_slot',
+        accessible: true,
+      },
+      {
+        id: 44,
+        permission_name: 'Share charging station data',
+        code_name: 'share_charging_data',
+        accessible: true,
+      },
+      {
+        id: 46,
+        permission_name: 'Download Template',
+        code_name: 'charging_points_download_template',
+        accessible: true,
+      },
+      {
+        id: 47,
+        permission_name: 'Add a Charging Point',
+        code_name: 'charging_points_add',
+        accessible: true,
+      },
+    ],
+  },
+  {
+    id: 21,
+    module_name: 'Service Garages',
+    module_code: 'service_garages',
+    accessible: true,
+    permissions: [
+      {
+        id: 49,
+        permission_name: 'Download Template',
+        code_name: 'service_garage_download_template',
+        accessible: true,
+      },
+      {
+        id: 52,
+        permission_name: 'Delete Garage',
+        code_name: 'service_garage_delete',
+        accessible: true,
+      },
+      {
+        id: 50,
+        permission_name: 'Share Garage',
+        code_name: 'service_garage_share',
+        accessible: true,
+      },
+      {
+        id: 51,
+        permission_name: 'Edit Garage',
+        code_name: 'service_garage_edit',
+        accessible: true,
+      },
+    ],
+  },
+  {
+    id: 22,
+    module_name: 'Metabase',
+    module_code: 'metabase',
+    accessible: true,
+    permissions: [],
+  },
+  {
+    id: 23,
+    module_name: 'Admin Panel',
+    module_code: 'admin_panel',
+    accessible: true,
+    permissions: [],
+  },
+  {
+    id: 27,
+    module_name: 'Audit',
+    module_code: 'audit',
+    accessible: true,
+    permissions: [
+      {
+        id: 61,
+        permission_name: 'View Audit Detail Page',
+        code_name: 'audit_detail_view',
+        accessible: true,
+      },
+      {
+        id: 62,
+        permission_name: 'Share Audit Detail',
+        code_name: 'audit_detail_share',
+        accessible: true,
+      },
+      {
+        id: 75,
+        permission_name: 'Resolve Audit Components',
+        code_name: 'audit_components_resolve',
+        accessible: true,
+      },
+    ],
+  },
+  {
+    id: 28,
+    module_name: 'Customers',
+    module_code: 'customers',
+    accessible: true,
+    permissions: [
+      {
+        id: 64,
+        permission_name: 'Add Customer',
+        code_name: 'customer_add',
+        accessible: true,
+      },
+      {
+        id: 65,
+        permission_name: 'Edit Customer',
+        code_name: 'customer_edit',
+        accessible: true,
+      },
+      {
+        id: 74,
+        permission_name: 'View Customer Detail',
+        code_name: 'customer_detail_view',
+        accessible: true,
+      },
+    ],
+  },
+  {
+    id: 29,
+    module_name: 'Iot Device Management',
+    module_code: 'iot_device_management',
+    accessible: true,
+    permissions: [
+      {
+        id: 101,
+        permission_name: 'Download Iot Devices',
+        code_name: 'iot_device_download',
+        accessible: true,
+      },
+    ],
+  },
+  {
+    id: 30,
+    module_name: 'Asset Analytics',
+    module_code: 'asset_analytics',
+    accessible: true,
+    permissions: [],
+  },
+  {
+    id: 31,
+    module_name: 'DCO',
+    module_code: 'dco',
+    accessible: true,
+    permissions: [],
+  },
+  {
+    id: 45,
+    module_name: 'Immobilization',
+    module_code: 'immobilization',
+    accessible: true,
+    permissions: [],
+  },
+  {
+    id: 48,
+    module_name: 'Delivery Challan',
+    module_code: 'delivery_challan',
+    accessible: true,
+    permissions: [
+      {
+        id: 102,
+        permission_name: 'Iot Connectivity',
+        code_name: 'iot_device_management_delivery_challan',
+        accessible: true,
+      },
+      {
+        id: 103,
+        permission_name: 'Vhicle Connectivity',
+        code_name: 'iot_vehicle_management_delivery_challan',
+        accessible: true,
+      },
+      {
+        id: 104,
+        permission_name: 'Vehicle Stocks',
+        code_name: 'vehicle_stocks',
+        accessible: true,
+      },
+
+    ],
+  },
+  {
+    id: 49,
+    module_name: 'Iot Connectivity',
+    module_code: 'iot_device_management_delivery_challan',
+    accessible: true,
+    permissions: [],
+  },
+  {
+    id: 50,
+    module_name: 'Vhicle Connectivity',
+    module_code: 'iot_vehicle_management_delivery_challan',
+    accessible: true,
+    permissions: [],
+  },
+  {
+    id: 52,
+    module_name: 'Geofence',
+    module_code: 'geofence',
+    accessible: true,
+    permissions: [],
+  },
+  {
+    id: 54,
+    module_name: 'Battery',
+    module_code: 'batarry',
+    accessible: true,
+    permissions: [],
+  },
+  {
+    id: 55,
+    module_name: 'Mock Vehicle Connect',
+    module_code: 'mock_vehicle_connect',
+    accessible: true,
+    permissions: [],
+  },
+  {
+    id: 56,
+    module_name: 'RRR',
+    module_code: 'rrr',
+    accessible: true,
+    permissions: [
+      {
+        id: 560,
+        permission_name: 'Move to Repossessed',
+        code_name: 'rrr_move_to_repossessed',
+        accessible: true,
+      },
+      {
+        id: 561,
+        permission_name: 'Revert Recovery',
+        code_name: 'rrr_revert_recovery',
+        accessible: true,
+      },
+    ],
+  },
+  {
+    id: 57,
+    module_name: 'Manage Expenses',
+    module_code: 'manage_expenses',
+    accessible: true,
+    permissions: [
+      {
+        id: 101,
+        permission_name: 'Expense Approve/Reject',
+        code_name: 'manage_expense_approve_reject',
+        accessible: true,
+      },
+    ],
+  },
+  {
+    id: 58,
+    module_name: 'BigQuery Import',
+    module_code: 'big_query_import',
+    accessible: true,
+    permissions: [],
+  },
+  {
+    id: 59,
+    module_name: 'Hubs Management',
+    module_code: 'hubs_management',
+    accessible: true,
+    permissions: [],
+  },
+  {
+    id: 60,
+    module_name: 'FleetGPT',
+    module_code: 'fleet_gpt',
+    accessible: true,
+    permissions: [
+
+    ],
+
+  },
+  {
+    id: 61,
+    module_name: 'Accessories Management',
+    module_code: 'accessories_management',
+    accessible: true,
+    permissions: [],
+  },
+  {
+    id: 62,
+    module_name: 'EOL Vehicle',
+    module_code: 'eol_vehicle',
+    accessible: true,
+    permissions: [
+      {
+        id: 63,
+        permission_name: 'Revert Scrap',
+        code_name: 'revert_scrap',
+        accessible: true,
+        permissions: [],
+      },
+      {
+        id: 64,
+        permission_name: 'Mark as Scrap',
+        code_name: 'mark_as_scrap',
+        accessible: true,
+        permissions: [],
+      },
+    ],
+  },
+  {
+    id: 63,
+    module_name: 'RC Fitness',
+    module_code: 'rc_fitness',
+    accessible: true,
+    permissions: [],
+  },
+  {
+    id: 64,
+    module_name: 'Leads',
+    module_code: 'leads',
+    accessible: true,
+    permissions: [
+      {
+        id: 107,
+        permission_name: 'View Leads',
+        code_name: 'leads_view',
+        accessible: true,
+      },
+    ],
+  },
+];
